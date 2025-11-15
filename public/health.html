@@ -1,0 +1,331 @@
+<!-- Add this as a new page in public/ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Information - AQI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Replace the navbar section with: -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">
+            <span class="nav-icon">🌍</span>
+            <span class="nav-title">AQI Dashboard</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="health.html" class="active">Health</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </div>
+</nav>
+    
+    <section class="page-header">
+        <div class="container">
+            <h1>Health Impact & Guidelines</h1>
+            <p>Understand how air quality affects your health</p>
+        </div>
+    </section>
+
+    <section class="health-education">
+        <div class="container">
+            <!-- AQI Scale Visual -->
+<div class="card">
+    <h2>Understanding AQI Levels</h2>
+    <div class="aqi-scale-visual">
+        <div class="aqi-level" style="background: linear-gradient(135deg, #00e400, #7dd87d);">
+            <div class="level-number">0-50</div>
+            <div class="level-name">Good</div>
+            <div class="level-description">Air quality is satisfactory, and air pollution poses little or no risk.</div>
+        </div>
+        <div class="aqi-level" style="background: linear-gradient(135deg, #ffff00, #ffdf7d);">
+            <div class="level-number">51-100</div>
+            <div class="level-name">Moderate</div>
+            <div class="level-description">Acceptable for most, but sensitive individuals may experience minor effects.</div>
+        </div>
+        <div class="aqi-level" style="background: linear-gradient(135deg, #ff7e00, #ffb366);">
+            <div class="level-number">101-150</div>
+            <div class="level-name">Unhealthy for Sensitive Groups</div>
+            <div class="level-description">Sensitive groups may experience health effects. General public less likely to be affected.</div>
+        </div>
+        <div class="aqi-level" style="background: linear-gradient(135deg, #ff0000, #ff6666);">
+            <div class="level-number">151-200</div>
+            <div class="level-name">Unhealthy</div>
+            <div class="level-description">Everyone may begin to experience health effects; sensitive groups may have more serious effects.</div>
+        </div>
+        <div class="aqi-level" style="background: linear-gradient(135deg, #8f3f97, #b87db8);">
+            <div class="level-number">201-300</div>
+            <div class="level-name">Very Unhealthy</div>
+            <div class="level-description">Health alert: everyone may experience more serious health effects.</div>
+        </div>
+        <div class="aqi-level" style="background: linear-gradient(135deg, #7e0023, #a6334f);">
+            <div class="level-number">300+</div>
+            <div class="level-name">Hazardous</div>
+            <div class="level-description">Health warnings of emergency conditions. Entire population more likely to be affected.</div>
+        </div>
+    </div>
+</div>
+
+            <!-- Pollutant Information -->
+<div class="card">
+    <h2>Key Pollutants & Health Effects</h2>
+    <div class="pollutant-education">
+        <div class="pollutant-item">
+            <div class="pollutant-icon">🔬</div>
+            <h3>PM2.5 (Fine Particulate Matter)</h3>
+            <p class="pollutant-size">Particles ≤ 2.5 micrometers</p>
+            <p><strong>Health Impact:</strong> Penetrates deep into lungs and bloodstream, causing respiratory and cardiovascular issues.</p>
+            <p><strong>Sources:</strong> Vehicle emissions, industrial smoke, wildfires, construction dust</p>
+            <p><strong>Vulnerable Groups:</strong> Children, elderly, people with asthma or heart disease</p>
+        </div>
+
+        <div class="pollutant-item">
+            <div class="pollutant-icon">💨</div>
+            <h3>PM10 (Coarse Particulate Matter)</h3>
+            <p class="pollutant-size">Particles ≤ 10 micrometers</p>
+            <p><strong>Health Impact:</strong> Irritates airways, triggers coughing and asthma attacks.</p>
+            <p><strong>Sources:</strong> Dust storms, construction sites, agricultural activities, road dust</p>
+            <p><strong>Vulnerable Groups:</strong> People with respiratory conditions, outdoor workers</p>
+        </div>
+
+        <div class="pollutant-item">
+            <div class="pollutant-icon">☀️</div>
+            <h3>O₃ (Ozone)</h3>
+            <p class="pollutant-size">Ground-level ozone</p>
+            <p><strong>Health Impact:</strong> Damages lung tissue, reduces lung function, aggravates respiratory diseases.</p>
+            <p><strong>Sources:</strong> Formed when nitrogen oxides and volatile organic compounds react in sunlight</p>
+            <p><strong>Vulnerable Groups:</strong> Athletes, outdoor workers, children, people with lung diseases</p>
+        </div>
+
+        <div class="pollutant-item">
+            <div class="pollutant-icon">🏭</div>
+            <h3>NO₂ (Nitrogen Dioxide)</h3>
+            <p class="pollutant-size">Nitrogen oxide gas</p>
+            <p><strong>Health Impact:</strong> Inflames airways, reduces immunity to lung infections.</p>
+            <p><strong>Sources:</strong> Vehicle exhaust, power plants, industrial facilities</p>
+            <p><strong>Vulnerable Groups:</strong> People with asthma, children with developing lungs</p>
+        </div>
+
+        <div class="pollutant-item">
+            <div class="pollutant-icon">⚗️</div>
+            <h3>SO₂ (Sulfur Dioxide)</h3>
+            <p class="pollutant-size">Sulfur oxide gas</p>
+            <p><strong>Health Impact:</strong> Causes breathing difficulty, respiratory infections, eye irritation.</p>
+            <p><strong>Sources:</strong> Coal and oil burning, metal processing, volcanic activity</p>
+            <p><strong>Vulnerable Groups:</strong> People with asthma, children, elderly</p>
+        </div>
+
+        <div class="pollutant-item">
+            <div class="pollutant-icon">☠️</div>
+            <h3>CO (Carbon Monoxide)</h3>
+            <p class="pollutant-size">Colorless, odorless gas</p>
+            <p><strong>Health Impact:</strong> Reduces oxygen delivery to organs, causes headaches, dizziness, confusion.</p>
+            <p><strong>Sources:</strong> Vehicle exhaust, gas stoves, heating systems, tobacco smoke</p>
+            <p><strong>Vulnerable Groups:</strong> People with heart disease, pregnant women, infants</p>
+        </div>
+    </div>
+</div>
+
+<!-- Protection Measures -->
+<div class="card">
+    <h2>🛡️ Protection Measures</h2>
+    <div class="protection-grid">
+        <div class="protection-card">
+            <h3>Indoor Protection</h3>
+            <ul>
+                <li>Use HEPA air purifiers (clean 99.97% of particles)</li>
+                <li>Keep windows closed during high pollution hours</li>
+                <li>Use exhaust fans when cooking</li>
+                <li>Add indoor plants (snake plant, spider plant, peace lily)</li>
+                <li>Regular vacuuming with HEPA filter</li>
+            </ul>
+        </div>
+
+        <div class="protection-card">
+            <h3>Outdoor Protection</h3>
+            <ul>
+                <li>Check AQI before outdoor activities</li>
+                <li>Wear N95/N99 masks on poor air quality days</li>
+                <li>Avoid exercising near busy roads</li>
+                <li>Plan outdoor activities for morning hours</li>
+                <li>Stay hydrated to help body flush out toxins</li>
+            </ul>
+        </div>
+
+        <div class="protection-card">
+            <h3>Mask Guidance</h3>
+            <ul>
+                <li><strong>N95/N99:</strong> Filters 95-99% of particles, effective for PM2.5</li>
+                <li><strong>Surgical masks:</strong> Not effective for air pollution</li>
+                <li><strong>Cloth masks:</strong> Minimal protection from particulates</li>
+                <li><strong>Fit matters:</strong> Ensure no gaps around nose and chin</li>
+                <li>Replace masks every 8-12 hours of use</li>
+            </ul>
+        </div>
+
+        <div class="protection-card">
+            <h3>Diet & Lifestyle</h3>
+            <ul>
+                <li>Antioxidant-rich foods (berries, nuts, green tea)</li>
+                <li>Omega-3 fatty acids (fish, flaxseeds)</li>
+                <li>Vitamin C and E supplements</li>
+                <li>Stay well-hydrated (8-10 glasses water daily)</li>
+                <li>Regular exercise when AQI permits</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Symptoms to Watch For -->
+<div class="card">
+    <h2>⚕️ Health Symptoms & When to Seek Help</h2>
+    <div class="symptoms-section">
+        <div class="symptom-category mild">
+            <h3>Mild Symptoms (Monitor)</h3>
+            <ul>
+                <li>Mild cough or throat irritation</li>
+                <li>Watery or itchy eyes</li>
+                <li>Slight breathlessness during activity</li>
+                <li>Headache or fatigue</li>
+            </ul>
+            <p class="action">Action: Limit outdoor exposure, use masks, stay hydrated</p>
+        </div>
+
+        <div class="symptom-category moderate">
+            <h3>Moderate Symptoms (Consult Doctor)</h3>
+            <ul>
+                <li>Persistent coughing or wheezing</li>
+                <li>Increased asthma symptoms</li>
+                <li>Difficulty breathing during rest</li>
+                <li>Chest discomfort or tightness</li>
+            </ul>
+            <p class="action">Action: Contact your healthcare provider, use prescribed medications</p>
+        </div>
+
+        <div class="symptom-category severe">
+            <h3>Severe Symptoms (Seek Immediate Care)</h3>
+            <ul>
+                <li>Severe difficulty breathing</li>
+                <li>Chest pain or pressure</li>
+                <li>Blue lips or fingernails</li>
+                <li>Confusion or dizziness</li>
+                <li>Irregular heartbeat</li>
+            </ul>
+            <p class="action">Action: Call emergency services immediately</p>
+        </div>
+    </div>
+</div>
+
+<!-- Vulnerable Groups -->
+<div class="card">
+    <h2>👥 Special Considerations for Vulnerable Groups</h2>
+    <div class="vulnerable-groups">
+        <div class="group-card">
+            <h3>👶 Children</h3>
+            <p>Children breathe faster and are more active outdoors, leading to higher pollutant exposure.</p>
+            <ul>
+                <li>Limit outdoor play when AQI > 100</li>
+                <li>Watch for coughing, wheezing after outdoor time</li>
+                <li>Keep rescue inhaler accessible for asthmatic children</li>
+                <li>Ensure schools monitor air quality</li>
+            </ul>
+        </div>
+
+        <div class="group-card">
+            <h3>🧓 Elderly</h3>
+            <p>Older adults often have weakened immune systems and existing health conditions.</p>
+            <ul>
+                <li>Stay indoors when AQI > 150</li>
+                <li>Use air purifiers in living spaces</li>
+                <li>Keep medications readily available</li>
+                <li>Monitor for worsening of chronic conditions</li>
+            </ul>
+        </div>
+
+        <div class="group-card">
+            <h3>🤰 Pregnant Women</h3>
+            <p>Air pollution can affect fetal development and pregnancy outcomes.</p>
+            <ul>
+                <li>Minimize exposure during first trimester</li>
+                <li>Use N95 masks when AQI > 100</li>
+                <li>Regular prenatal checkups</li>
+                <li>Consider air purifier in bedroom</li>
+            </ul>
+        </div>
+
+        <div class="group-card">
+            <h3>🫁 Respiratory Conditions</h3>
+            <p>People with asthma, COPD, or lung disease need extra precautions.</p>
+            <ul>
+                <li>Check AQI daily, especially in winter</li>
+                <li>Always carry rescue medications</li>
+                <li>Avoid outdoor exercise when AQI > 100</li>
+                <li>Work with doctor on air quality action plan</li>
+            </ul>
+        </div>
+
+        <div class="group-card">
+            <h3>❤️ Heart Disease</h3>
+            <p>Air pollution increases risk of heart attacks and strokes.</p>
+            <ul>
+                <li>Monitor symptoms (chest pain, irregular heartbeat)</li>
+                <li>Stay indoors on high pollution days</li>
+                <li>Take medications as prescribed</li>
+                <li>Seek immediate help if symptoms worsen</li>
+            </ul>
+        </div>
+
+        <div class="group-card">
+            <h3>🏃 Athletes & Outdoor Workers</h3>
+            <p>Increased breathing rate means higher pollutant intake.</p>
+            <ul>
+                <li>Schedule workouts for early morning</li>
+                <li>Avoid high-traffic routes for running/cycling</li>
+                <li>Reduce intensity when AQI > 100</li>
+                <li>Stay hydrated, take breaks indoors</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<div class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-section">
+        <div class="faq-item">
+            <h3>How long does it take for air quality to affect health?</h3>
+            <p>Short-term effects can occur within hours of exposure (eye irritation, coughing). Long-term exposure over months or years increases risk of chronic conditions like asthma, heart disease, and lung cancer.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Do indoor plants really improve air quality?</h3>
+            <p>While plants do filter some pollutants, you'd need many plants to make a significant difference. They're helpful but shouldn't replace air purifiers or proper ventilation.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Is morning or evening better for outdoor activities?</h3>
+            <p>Generally, early morning (5-8 AM) has better air quality as traffic is lighter and pollutants haven't accumulated. Evening rush hour (5-8 PM) typically has the worst air quality.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How effective are air purifiers?</h3>
+            <p>HEPA air purifiers can remove 99.97% of particles. Use purifiers rated for your room size, keep doors/windows closed, and run continuously for best results.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Can I exercise indoors when outdoor AQI is bad?</h3>
+            <p>Yes, indoor exercise is safe if your indoor air quality is good. Keep windows closed, use air purifiers, and avoid exercising near open doors or windows.</p>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </section>
+    <script src="chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights & Trends - AQI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="nav-icon">🌍</span>
+                <span class="nav-title">AQI Dashboard</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="insights.html" class="active">Insights</a></li>
+                <li><a href="health.html">Health</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Insights Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Air Quality Insights & Trends</h1>
+            <p>Analyze historical air quality patterns</p>
+        </div>
+    </section>
+
+    <!-- City Selection -->
+    <section class="insights-controls">
+        <div class="container">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>Select City</label>
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="citySearch" 
+                            class="search-input" 
+                            placeholder="Search for a city..."
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div id="autocompleteResults" class="autocomplete-results"></div>
+                </div>
+
+                <div class="control-group">
+                    <label>Time Range</label>
+                    <select id="timeRange" class="select-input">
+                        <option value="24h">Last 24 Hours</option>
+                        <option value="7d" selected>Last 7 Days</option>
+                        <option value="30d">Last 30 Days</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Pollutant</label>
+                    <select id="pollutantSelect" class="select-input">
+                        <option value="all">All Pollutants</option>
+                        <option value="pm2_5">PM2.5</option>
+                        <option value="pm10">PM10</option>
+                        <option value="o3">Ozone (O₃)</option>
+                        <option value="no2">NO₂</option>
+                        <option value="co">CO</option>
+                        <option value="so2">SO₂</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="selectedCity" class="selected-city" style="display: none;">
+                <span id="selectedCityName"></span>
+                <button onclick="clearCity()" class="clear-btn">Clear</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trends Charts -->
+    <section class="trends-section">
+        <div class="container">
+            <div id="trendsContent" class="trends-content">
+                <div class="empty-state-large">
+                    <span class="empty-icon">📊</span>
+                    <h3>Select a City</h3>
+                    <p>Choose a city above to view historical air quality trends</p>
+                </div>
+            </div>
+
+            <div id="chartsContainer" style="display: none;">
+                <!-- AQI Trend Line Chart -->
+                <div class="card chart-card">
+                    <h2 class="card-title">AQI Trend</h2>
+                    <div class="chart-container">
+                        <canvas id="aqiTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pollutants Multi-Line Chart -->
+                <div class="card chart-card">
+                    <h2 class="card-title">Pollutant Trends</h2>
+                    <div class="chart-container">
+                        <canvas id="pollutantsTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Average AQI</div>
+                        <div class="stat-value" id="avgAQI">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Best Day</div>
+                        <div class="stat-value" id="bestDay">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Worst Day</div>
+                        <div class="stat-value" id="worstDay">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Days Good Quality</div>
+                        <div class="stat-value" id="goodDays">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add this new section before closing </section> -->
+
+<!-- ML Prediction Showcase -->
+<section class="ml-showcase-section">
+    <div class="container">
+        <div class="card ml-showcase-card">
+            <div class="ml-header">
+                <h2 class="card-title">🤖 AI/ML Prediction Model</h2>
+                <span class="badge-pune">Pune Specific</span>
+            </div>
+            
+            <div class="ml-description">
+                <p>This advanced machine learning model uses 8 different algorithms including ARIMA, Prophet, Random Forest, XGBoost, LightGBM, Gradient Boosting, Neural Networks, and Ensemble methods to predict next-day AQI for Pune with high accuracy.</p>
+            </div>
+
+            <div class="ml-stats-grid">
+                <div class="ml-stat-card">
+                    <div class="ml-stat-icon">📊</div>
+                    <div class="ml-stat-label">Models Trained</div>
+                    <div class="ml-stat-value">8</div>
+                </div>
+                <div class="ml-stat-card">
+                    <div class="ml-stat-icon">🎯</div>
+                    <div class="ml-stat-label">Best Model</div>
+                    <div class="ml-stat-value">Ensemble</div>
+                </div>
+                <div class="ml-stat-card">
+                    <div class="ml-stat-icon">✅</div>
+                    <div class="ml-stat-label">Accuracy (R²)</div>
+                    <div class="ml-stat-value">~85-92%</div>
+                </div>
+                <div class="ml-stat-card">
+                    <div class="ml-stat-icon">⚡</div>
+                    <div class="ml-stat-label">Features Used</div>
+                    <div class="ml-stat-value">40+</div>
+                </div>
+            </div>
+
+            <div class="ml-features">
+                <h3>🔬 Advanced Features</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">📈</span>
+                        <span>Time Series Analysis (ARIMA, SARIMAX)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🌳</span>
+                        <span>Ensemble Learning (RF, XGBoost, LightGBM)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🧠</span>
+                        <span>Deep Learning (Neural Networks)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <span>Prophet for Seasonal Patterns</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔄</span>
+                        <span>Lag Features & Rolling Statistics</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎯</span>
+                        <span>95% Confidence Intervals</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ml-methodology">
+                <h3>📋 Methodology</h3>
+                <div class="methodology-steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Data Collection</h4>
+                            <p>Historical AQI data for Pune with date-wise records</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Feature Engineering</h4>
+                            <p>40+ features including lag values, rolling means, cyclical encodings</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Model Training</h4>
+                            <p>8 different algorithms trained and optimized</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Ensemble & Validation</h4>
+                            <p>Best models combined for robust predictions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ml-models-comparison">
+                <h3>🏆 Model Performance</h3>
+                <div class="models-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Type</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>ARIMA</strong></td>
+                                <td>Time Series</td>
+                                <td>Short-term trends</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prophet</strong></td>
+                                <td>Time Series</td>
+                                <td>Seasonal patterns</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Random Forest</strong></td>
+                                <td>Ensemble</td>
+                                <td>Feature importance</td>
+                            </tr>
+                            <tr>
+                                <td><strong>XGBoost</strong></td>
+                                <td>Gradient Boosting</td>
+                                <td>High accuracy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>LightGBM</strong></td>
+                                <td>Gradient Boosting</td>
+                                <td>Speed + accuracy</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Ensemble</strong></td>
+                                <td>Combined</td>
+                                <td>Best overall 🏆</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="ml-demo">
+                <h3>💡 Try the Prediction</h3>
+                <p class="demo-note">This model is specifically trained for Pune's air quality patterns. For live predictions, the Python model needs to be integrated with a backend service.</p>
+                <button class="demo-btn" onclick="showMLDemo()">
+                    <span>View Sample Prediction</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+
+            <div id="mlDemoResult" class="ml-demo-result" style="display: none;">
+                <div class="demo-prediction">
+                    <div class="demo-header">
+                        <h4>Sample Prediction for Pune</h4>
+                        <span class="demo-date">Tomorrow's Forecast</span>
+                    </div>
+                    <div class="demo-aqi">
+                        <div class="demo-aqi-value">142</div>
+                        <div class="demo-aqi-label" style="color: var(--aqi-moderate);">Moderate</div>
+                    </div>
+                    <div class="demo-confidence">
+                        <span class="confidence-label">95% Confidence Interval:</span>
+                        <span class="confidence-range">[125, 159]</span>
+                    </div>
+                    <div class="demo-models">
+                        <div class="model-pred">
+                            <span>ARIMA:</span>
+                            <strong>138</strong>
+                        </div>
+                        <div class="model-pred">
+                            <span>XGBoost:</span>
+                            <strong>145</strong>
+                        </div>
+                        <div class="model-pred">
+                            <span>Prophet:</span>
+                            <strong>140</strong>
+                        </div>
+                        <div class="model-pred">
+                            <span>Ensemble:</span>
+                            <strong>142 ⭐</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ml-tech-stack">
+                <h3>🛠️ Technology Stack</h3>
+                <div class="tech-badges">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">scikit-learn</span>
+                    <span class="tech-badge">XGBoost</span>
+                    <span class="tech-badge">LightGBM</span>
+                    <span class="tech-badge">Prophet</span>
+                    <span class="tech-badge">ARIMA</span>
+                    <span class="tech-badge">Pandas</span>
+                    <span class="tech-badge">NumPy</span>
+                    <span class="tech-badge">Matplotlib</span>
+                    <span class="tech-badge">Seaborn</span>
+                </div>
+            </div>
+
+            <div class="ml-code-link">
+                <p>📄 Full implementation available in Python notebook with detailed analysis and visualizations</p>
+                <button class="code-btn" onclick="openColab()">
+                    View Full Code & Analysis
+                </button>
+                <script>
+function openColab() {
+    // Replace this URL with your actual Colab notebook URL
+    const colabUrl = "https://colab.research.google.com/drive/1uZYmjZ9JOLGcX4pp-kUQL_AsY2A2A9Rq";
+    window.open(colabUrl, "_blank");
+}
+</script>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </section>
+
+    <script src="app.js"></script>
+    <script src="insights.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
